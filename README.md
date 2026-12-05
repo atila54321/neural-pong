@@ -4,6 +4,10 @@ Neural Pong é um jogo de tênis de mesa digital desenvolvido com assistência d
 
 ## Como jogar
 
+**[Jogar Neural Pong no navegador](https://atila54321.github.io/neural-pong/)**
+
+Para jogar offline:
+
 1. Abra [index.html](index.html) em um navegador moderno. O jogo funciona offline e dispensa instalação.
 2. Escolha **Individual** ou **Dupla local**. No modo individual, selecione **Fácil**, **Normal**, **Difícil** ou **Adaptativa**.
 3. Selecione **Iniciar partida**. O primeiro lado a marcar **10 pontos** vence.
@@ -50,4 +54,8 @@ A suíte cobre os rebotes, o placar e a vitória, os controles das raquetes, a p
 
 ## GitHub Pages
 
-O projeto pode ser servido diretamente da raiz de uma branch, inclusive no subdiretório de um repositório. Quando o repositório estiver disponível, selecione **Settings → Pages → Deploy from a branch** e escolha a branch e a pasta **/ (root)**. O arquivo `.nojekyll` permite servir os arquivos estáticos diretamente. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+O GitHub Pages serve o jogo a partir da raiz da branch `main`. O arquivo `.nojekyll` permite servir os arquivos estáticos diretamente. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Licença
+
+O projeto é distribuído sob a [licença MIT](LICENSE).
