@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c14">
+  <meta name="description" content="Neural Pong, um jogo de tênis de mesa digital desenvolvido com apoio de IA generativa para um trabalho acadêmico da UnB.">
+  <title>Neural Pong | UnB</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/engine.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/renderer.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Neural Pong, início">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6v12m14-12v12M9 15l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/></svg></span>
+        <span>NEURAL<span class="brand-accent">PONG</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="course">IA GENERATIVA <span aria-hidden="true">/</span> UnB</span>
+        <button class="icon-button" id="sound" type="button" aria-pressed="true" aria-label="Som">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path id="sound-waves" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path id="sound-muted" d="m16 10 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" hidden/></svg>
+          <span id="sound-label">Som ligado</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow"><span class="signal"></span> TÊNIS DE MESA DIGITAL</div>
+      <h1 id="title">Neural <span>Pong</span></h1>
+      <p>O primeiro a marcar 10 pontos vence.</p>
+    </section>
+
+    <div class="dashboard">
+      <section class="arena panel" aria-label="Arena e placar">
+        <div class="scoreboard" aria-live="polite" aria-atomic="true">
+          <div class="score-side score-left"><span class="player-dot"></span><span id="left-name">VOCÊ</span><b id="left-score">00</b></div>
+          <div class="score-center"><span>PLACAR</span><i></i></div>
+          <div class="score-side score-right"><b id="right-score">00</b><span id="right-name">COMPUTADOR</span><span class="player-dot"></span></div>
+        </div>
+
+        <div class="court" id="court">
+          <canvas id="game" width="960" height="500" aria-label="Campo de jogo do Neural Pong">Seu navegador precisa oferecer suporte ao Canvas para jogar.</canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <div class="play-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 13v22m28-22v22M17 31l14-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></div>
+              <h2 id="overlay-title" tabindex="-1">Pronto para jogar?</h2>
+              <p id="overlay-description">Escolha o modo e entre na arena.</p>
+              <button class="primary" type="button" id="overlay-action"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8a.8.8 0 0 0-1.2.7v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4Z"/></svg><span>Iniciar partida</span></button>
+              <button class="text-button" type="button" id="exit-match" hidden>Voltar ao menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-bar">
+          <span class="status"><span class="signal"></span><span id="match-status" role="status">Aguardando início</span></span>
+          <div class="arena-actions">
+            <button class="small-button" type="button" id="pause" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg><span>Pausar</span></button>
+            <button class="small-button" type="button" id="restart" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.3 5M4 4v5h5"/></svg><span>Reiniciar</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Opções do jogo">
+        <section class="panel side-panel" aria-labelledby="settings-heading">
+          <h2 id="settings-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><path d="M9 5v4m6 1v4m-6 1v4"/></svg>Configuração</h2>
+          <fieldset id="settings">
+            <legend class="sr-only">Configuração da partida</legend>
+            <span class="field-label" id="mode-label">MODO DE JOGO</span>
+            <div class="mode-options" role="group" aria-labelledby="mode-label">
+              <label><input type="radio" name="mode" value="solo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg> Individual</span></label>
+              <label><input type="radio" name="mode" value="local"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m0-15a3 3 0 0 1 0 6m3 2a5 5 0 0 1 3 5v2"/></svg> Dupla local</span></label>
+            </div>
+            <div id="difficulty-field">
+              <label class="field-label" for="difficulty">DIFICULDADE</label>
+              <div class="select-wrap"><select id="difficulty" aria-describedby="difficulty-description"><option value="easy">Fácil</option><option value="normal" selected>Normal</option><option value="hard">Difícil</option><option value="adaptive">Adaptativa</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></div>
+              <p class="field-help" id="difficulty-description">Adversário com reação e velocidade equilibradas.</p>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="panel side-panel controls" aria-labelledby="controls-heading">
+          <h2 id="controls-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.1m3.2 0h.1m3.2 0h.1m3.2 0h.1M7 14h.1m3.1 0h4m3 0h.1"/></svg>Controles</h2>
+          <div class="control-row"><span id="left-control">Sua raquete</span><span class="keys"><kbd>W</kbd><kbd>S</kbd></span></div>
+          <div class="control-row" id="right-control" hidden><span>Jogador 2</span><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span></div>
+          <div class="control-row"><span>Pausar ou continuar</span><span class="keys"><kbd>Esc</kbd></span></div>
+          <p class="touch-hint">Na tela sensível ao toque, arraste na metade da sua raquete.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel results" aria-labelledby="results-heading">
+      <div class="results-header"><h2 id="results-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 7v5h5m4-5v5l3 2"/></svg> Histórico e estatísticas</h2><span class="local-label">Neste navegador</span></div>
+      <dl class="stats"><div><dt>Partidas concluídas</dt><dd id="stats-matches">0</dd></div><div><dt>Vitórias individuais</dt><dd id="stats-wins">0</dd></div><div><dt>Aproveitamento individual</dt><dd id="stats-rate">—</dd></div><div><dt>Partidas em dupla</dt><dd id="stats-local">0</dd></div></dl>
+      <p id="history-empty" class="empty">As partidas concluídas aparecerão aqui.</p>
+      <div id="history-list" class="table-wrap" hidden><table><caption class="sr-only">Últimas partidas concluídas</caption><thead><tr><th scope="col">Data</th><th scope="col">Modo</th><th scope="col">Vencedor</th><th scope="col">Placar</th></tr></thead><tbody id="history"></tbody></table></div>
+      <p id="storage-notice" class="field-help" role="status" hidden>O navegador bloqueou o armazenamento. Os resultados ficam disponíveis apenas nesta sessão.</p>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>Projeto acadêmico · Universidade de Brasília</span><time datetime="2026-12-07">7 de dezembro de 2026</time></footer>
+</body>
+</html>

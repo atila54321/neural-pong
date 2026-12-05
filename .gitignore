@@ -1,0 +1,24 @@
+# Configuração local e credenciais
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Arquivos locais do sistema e do editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.codex/
+*.swp
+*.tmp
+*.log
+
+# Arquivos gerados durante a validação
+/.browser-smoke*
+/coverage/
+/node_modules/
